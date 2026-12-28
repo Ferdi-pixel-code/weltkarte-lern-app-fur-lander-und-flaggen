@@ -1,0 +1,198 @@
+# Code|Name|Hauptstadt|Regionen|weitere Schreibweisen (;)
+DZ|Algerien|Algier|af|
+AO|Angola|Luanda|af|
+GQ|Äquatorialguinea|Malabo|af|
+ET|Äthiopien|Addis Abeba|af|
+BJ|Benin|Porto-Novo|af|
+BW|Botswana|Gaborone|af|Botsuana
+BF|Burkina Faso|Ouagadougou|af|
+BI|Burundi|Gitega|af|
+CI|Elfenbeinküste|Yamoussoukro|af|Côte d'Ivoire;Ivory Coast
+DJ|Dschibuti|Dschibuti|af|Djibouti
+ER|Eritrea|Asmara|af|
+SZ|Eswatini|Mbabane|af|Swasiland;Swaziland
+GA|Gabun|Libreville|af|Gabon
+GM|Gambia|Banjul|af|
+GH|Ghana|Accra|af|
+GN|Guinea|Conakry|af|
+GW|Guinea-Bissau|Bissau|af|
+CM|Kamerun|Yaoundé|af|
+CV|Kap Verde|Praia|af|Cabo Verde
+KE|Kenia|Nairobi|af|
+KM|Komoren|Moroni|af|
+CD|Demokratische Republik Kongo|Kinshasa|af|Kongo;DR Kongo;Kongo DR;Kongo Kinshasa;DRK;Zaire
+CG|Republik Kongo|Brazzaville|af|Kongo;Kongo Brazzaville
+LS|Lesotho|Maseru|af|
+LR|Liberia|Monrovia|af|
+LY|Libyen|Tripolis|af|
+MG|Madagaskar|Antananarivo|af|
+MW|Malawi|Lilongwe|af|
+ML|Mali|Bamako|af|
+MA|Marokko|Rabat|af|
+MR|Mauretanien|Nouakchott|af|
+MU|Mauritius|Port Louis|af|
+MZ|Mosambik|Maputo|af|Mozambique;Mocambique
+NA|Namibia|Windhoek|af|
+NE|Niger|Niamey|af|
+NG|Nigeria|Abuja|af|
+RW|Ruanda|Kigali|af|Rwanda
+ZM|Sambia|Lusaka|af|
+ST|São Tomé und Príncipe|São Tomé|af|Sao Tome
+SN|Senegal|Dakar|af|
+SC|Seychellen|Victoria|af|
+SL|Sierra Leone|Freetown|af|
+ZW|Simbabwe|Harare|af|Zimbabwe
+SO|Somalia|Mogadischu|af|
+ZA|Südafrika|Pretoria|af|
+SD|Sudan|Khartum|af|
+SS|Südsudan|Juba|af|
+TZ|Tansania|Dodoma|af|
+TG|Togo|Lomé|af|
+TD|Tschad|N'Djamena|af|
+TN|Tunesien|Tunis|af|
+UG|Uganda|Kampala|af|
+CF|Zentralafrikanische Republik|Bangui|af|Zentralafrika;ZAR
+EG|Ägypten|Kairo|af|
+AL|Albanien|Tirana|eu|
+AD|Andorra|Andorra la Vella|eu|
+BE|Belgien|Brüssel|eu|
+BA|Bosnien und Herzegowina|Sarajevo|eu|Bosnien;Bosnien-Herzegowina
+BG|Bulgarien|Sofia|eu|
+DK|Dänemark|Kopenhagen|eu|
+DE|Deutschland|Berlin|eu|
+EE|Estland|Tallinn|eu|
+FI|Finnland|Helsinki|eu|
+FR|Frankreich|Paris|eu|
+GR|Griechenland|Athen|eu|
+IE|Irland|Dublin|eu|
+IS|Island|Reykjavík|eu|
+IT|Italien|Rom|eu|
+XK|Kosovo|Pristina|eu|
+HR|Kroatien|Zagreb|eu|
+LV|Lettland|Riga|eu|
+LI|Liechtenstein|Vaduz|eu|
+LT|Litauen|Vilnius|eu|
+LU|Luxemburg|Luxemburg|eu|
+MT|Malta|Valletta|eu|
+MD|Moldau|Chișinău|eu|Moldawien;Moldova
+MC|Monaco|Monaco|eu|
+ME|Montenegro|Podgorica|eu|
+NL|Niederlande|Amsterdam|eu|Holland
+MK|Nordmazedonien|Skopje|eu|Mazedonien
+NO|Norwegen|Oslo|eu|
+AT|Österreich|Wien|eu|
+PL|Polen|Warschau|eu|
+PT|Portugal|Lissabon|eu|
+RO|Rumänien|Bukarest|eu|
+RU|Russland|Moskau|eu,as|Russische Föderation
+SM|San Marino|San Marino|eu|
+SE|Schweden|Stockholm|eu|
+CH|Schweiz|Bern|eu|
+RS|Serbien|Belgrad|eu|
+SK|Slowakei|Bratislava|eu|
+SI|Slowenien|Ljubljana|eu|
+ES|Spanien|Madrid|eu|
+CZ|Tschechien|Prag|eu|Tschechische Republik
+UA|Ukraine|Kiew|eu|
+HU|Ungarn|Budapest|eu|
+VA|Vatikanstadt|Vatikanstadt|eu|Vatikan
+GB|Vereinigtes Königreich|London|eu|Großbritannien;England;UK
+BY|Belarus|Minsk|eu|Weißrussland
+CY|Zypern|Nikosia|eu,as|
+AF|Afghanistan|Kabul|as|
+AM|Armenien|Jerewan|as|
+AZ|Aserbaidschan|Baku|as|
+BH|Bahrain|Manama|as|
+BD|Bangladesch|Dhaka|as|Bangladesh
+BT|Bhutan|Thimphu|as|
+BN|Brunei|Bandar Seri Begawan|as|
+CN|China|Peking|as|
+GE|Georgien|Tiflis|as|
+IN|Indien|Neu-Delhi|as|
+ID|Indonesien|Jakarta|as|
+IQ|Irak|Bagdad|as|
+IR|Iran|Teheran|as|
+IL|Israel|Jerusalem|as|
+JP|Japan|Tokio|as|
+YE|Jemen|Sanaa|as|
+JO|Jordanien|Amman|as|
+KH|Kambodscha|Phnom Penh|as|
+KZ|Kasachstan|Astana|as|
+QA|Katar|Doha|as|Qatar
+KG|Kirgisistan|Bischkek|as|Kirgistan;Kirgisien
+KW|Kuwait|Kuwait-Stadt|as|
+LA|Laos|Vientiane|as|
+LB|Libanon|Beirut|as|
+MY|Malaysia|Kuala Lumpur|as|
+MV|Malediven|Malé|as|
+MN|Mongolei|Ulaanbaatar|as|
+MM|Myanmar|Naypyidaw|as|Burma;Birma
+NP|Nepal|Kathmandu|as|
+KP|Nordkorea|Pjöngjang|as|
+OM|Oman|Maskat|as|
+TL|Osttimor|Dili|as|Timor-Leste;Timor
+PK|Pakistan|Islamabad|as|
+PS|Palästina|Ramallah|as|
+PH|Philippinen|Manila|as|
+SA|Saudi-Arabien|Riad|as|Saudi
+SG|Singapur|Singapur|as|
+LK|Sri Lanka|Colombo|as|
+SY|Syrien|Damaskus|as|
+TJ|Tadschikistan|Duschanbe|as|
+TW|Taiwan|Taipeh|as|
+TH|Thailand|Bangkok|as|
+TR|Türkei|Ankara|as,eu|
+TM|Turkmenistan|Aschgabat|as|
+UZ|Usbekistan|Taschkent|as|
+AE|Vereinigte Arabische Emirate|Abu Dhabi|as|VAE;Emirate
+VN|Vietnam|Hanoi|as|
+KR|Südkorea|Seoul|as|
+AG|Antigua und Barbuda|St. John's|na|Antigua
+BS|Bahamas|Nassau|na|
+BB|Barbados|Bridgetown|na|
+BZ|Belize|Belmopan|na|
+CR|Costa Rica|San José|na|
+DM|Dominica|Roseau|na|
+DO|Dominikanische Republik|Santo Domingo|na|Dom Rep
+SV|El Salvador|San Salvador|na|
+GD|Grenada|St. George's|na|
+GT|Guatemala|Guatemala-Stadt|na|
+HT|Haiti|Port-au-Prince|na|
+HN|Honduras|Tegucigalpa|na|
+JM|Jamaika|Kingston|na|
+CA|Kanada|Ottawa|na|
+CU|Kuba|Havanna|na|
+MX|Mexiko|Mexiko-Stadt|na|
+NI|Nicaragua|Managua|na|Nikaragua
+PA|Panama|Panama-Stadt|na|
+KN|St. Kitts und Nevis|Basseterre|na|Saint Kitts und Nevis;St Kitts
+LC|St. Lucia|Castries|na|Saint Lucia
+VC|St. Vincent und die Grenadinen|Kingstown|na|Saint Vincent und die Grenadinen;St Vincent
+TT|Trinidad und Tobago|Port of Spain|na|Trinidad
+US|Vereinigte Staaten|Washington, D.C.|na|USA;Vereinigte Staaten von Amerika;Amerika
+AR|Argentinien|Buenos Aires|sa|
+BO|Bolivien|Sucre|sa|
+BR|Brasilien|Brasília|sa|
+CL|Chile|Santiago de Chile|sa|
+EC|Ecuador|Quito|sa|Ekuador
+GY|Guyana|Georgetown|sa|
+CO|Kolumbien|Bogotá|sa|
+PY|Paraguay|Asunción|sa|
+PE|Peru|Lima|sa|
+SR|Suriname|Paramaribo|sa|Surinam
+UY|Uruguay|Montevideo|sa|
+VE|Venezuela|Caracas|sa|
+AU|Australien|Canberra|oc|
+FJ|Fidschi|Suva|oc|
+KI|Kiribati|South Tarawa|oc|
+MH|Marshallinseln|Majuro|oc|
+FM|Mikronesien|Palikir|oc|
+NR|Nauru|Yaren|oc|
+NZ|Neuseeland|Wellington|oc|
+PW|Palau|Ngerulmud|oc|
+PG|Papua-Neuguinea|Port Moresby|oc|
+SB|Salomonen|Honiara|oc|Salomon Inseln
+WS|Samoa|Apia|oc|
+TO|Tonga|Nukuʻalofa|oc|
+TV|Tuvalu|Funafuti|oc|
+VU|Vanuatu|Port Vila|oc|
