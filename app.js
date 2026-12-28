@@ -9,6 +9,7 @@
     name:   ['list','Alle aufzählen','Schreib Länder, sie werden grün'],
     explore:['compass','Entdecken','Karte antippen und ansehen'],
     stats:  ['chart','Fortschritt','Was du schon kannst'],
+    info:   ['book','Länder-Infos','Bilder, Menschen und Geschichte'],
   };
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -73,14 +74,14 @@
   function home() {
     const known = D.countries.filter(c => ['flags','find','shape','name'].some(m => level(m,c) >= 2)).length;
     const el = screen(`
-      <div class="scroll">
+      <div class="home">
         <div class="hero"><span class="logo">${I.logo}</span><div><h1>Weltkenner</h1><p>${known} von ${D.countries.length} Ländern sitzen schon</p></div></div>
         <div class="bar"><i style="width:${known/D.countries.length*100}%"></i></div>
         <div class="chips">${REGIONS.map(([k,n]) => `<button data-r="${k}" class="${k===opt.region?'on':''}">${n}</button>`).join('')}</div>
         <div class="cards">${Object.entries(MODES).map(([k,[ic,t,s]],i) => `<button class="card c-${k}" data-m="${k}" style="--i:${i}"><span>${I[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
         <div class="settings">
           <div><span>Antworten</span><div class="seg" data-o="answer"><button data-v="choice">Auswählen</button><button data-v="type">Schreiben</button></div></div>
-          <div><span>Fragen pro Runde</span><div class="seg" data-o="len"><button data-v="10">10</button><button data-v="25">25</button><button data-v="999">Alle</button></div></div>
+          <div><span>Fragen</span><div class="seg" data-o="len"><button data-v="10">10</button><button data-v="25">25</button><button data-v="999">Alle</button></div></div>
         </div>
       </div>`);
     el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { opt.region = b.dataset.r; save('wk-opt',opt); el.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x===b)); });
@@ -88,7 +89,7 @@
       const k = seg.dataset.o, mark = () => seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === String(opt[k])));
       b.onclick = () => { opt[k] = k==='len' ? +b.dataset.v : b.dataset.v; save('wk-opt',opt); mark(); }; mark();
     }));
-    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => ({flags:() => quiz('flags'), find:() => quiz('find'), shape:() => quiz('shape'), name:nameAll, explore, stats})[b.dataset.m]());
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => ({flags:() => quiz('flags'), find:() => quiz('find'), shape:() => quiz('shape'), name:nameAll, explore, stats, info:infoList})[b.dataset.m]());
   }
 
   function quiz(mode, only) {
@@ -267,7 +268,8 @@
     wireHome(el);
     const pick = (c, fly) => {
       map.fill = {}; map.set(c.code,'mark'); map.label = {c,text:c.name}; map.rippleAt(c,'mark'); if (fly) map.focus(c);
-      $('.info',el).innerHTML = `<div class="pop country"><img src="${flag(c)}" alt="Flagge ${esc(c.name)}"><div><b>${esc(c.name)}</b><span>Hauptstadt: ${esc(c.capital)}</span><span>${c.regions.map(r => REGIONS.find(x=>x[0]===r)[1]).join(' / ')}</span></div></div>`;
+      $('.info',el).innerHTML = `<div class="pop country"><img src="${flag(c)}" alt="Flagge ${esc(c.name)}"><div><b>${esc(c.name)}</b><span>Hauptstadt: ${esc(c.capital)}</span><span>${c.regions.map(r => REGIONS.find(x=>x[0]===r)[1]).join(' / ')}</span></div></div><button class="primary more">${I.book}Mehr über ${esc(c.name)}</button>`;
+      $('.more',el).onclick = () => infoPage(c, explore);
     };
     makeMap($('.map',el), {onTap:(x,y) => { const c = map.hit(x,y); if (c) pick(c); }});
     const input = $('input',el);
@@ -283,17 +285,87 @@
       <div class="scroll">
         ${ms.map(([m,n]) => { const k = list.filter(c => level(m,c)>0).length; return `<div class="row"><span>${n}</span><div class="bar"><i style="width:${k/list.length*100}%"></i></div><small>${k}/${list.length}</small></div>`; }).join('')}
         ${best[opt.region] ? `<p class="muted">Bestzeit „Alle aufzählen“: ${best[opt.region]/60|0}:${String(best[opt.region]%60).padStart(2,'0')}</p>` : ''}
-        <ul class="list">${[...list].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(c => `<li><img loading="lazy" src="${flag(c)}" alt=""><span>${esc(c.name)}<small>${esc(c.capital)}</small></span><em>${'<i class="on"></i>'.repeat(sum(c))}${'<i></i>'.repeat(4-sum(c))}</em></li>`).join('')}</ul>
+        <ul class="list">${[...list].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(c => `<li data-c="${c.code}"><img loading="lazy" src="${flag(c)}" alt=""><span>${esc(c.name)}<small>${esc(c.capital)}</small></span><em>${'<i class="on"></i>'.repeat(sum(c))}${'<i></i>'.repeat(4-sum(c))}</em></li>`).join('')}</ul>
         <button class="secondary" id="wipe">Fortschritt löschen</button>
       </div>`);
     wireHome(el);
     makeMap($('.map',el));
+    el.querySelectorAll('li[data-c]').forEach(li => li.onclick = () => infoPage(D.countries.find(c => c.code===li.dataset.c), stats));
     list.forEach(c => { const s = sum(c); if (s) map.set(c.code, s>=3?'l3':s===2?'l2':'l1'); });
     let sure = false;
     $('#wipe',el).onclick = e => {
       if (!sure) { sure = true; e.target.textContent = 'Wirklich alles löschen? Nochmal tippen'; return; }
       prog = {}; save('wk-prog', prog); REGIONS.forEach(([k]) => { delete best[k]; try { localStorage.removeItem('wk-name-'+k); } catch {} }); save('wk-best', best); stats();
     };
+  }
+
+  let infoScroll = 0;
+  function infoList() {
+    const list = [...pool()].sort((a,b) => a.name.localeCompare(b.name,'de'));
+    const el = screen(`${header('Infos: '+regionName())}<form class="typing top"><input placeholder="Land suchen …" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></form>
+      <div class="scroll"><ul class="list tap">${list.map(c => `<li data-c="${c.code}"><img loading="lazy" src="${flag(c)}" alt=""><span>${esc(c.name)}<small>${esc(c.capital)}</small></span></li>`).join('')}</ul></div>`);
+    wireHome(el);
+    const input = $('input',el), box = $('.scroll',el), items = [...el.querySelectorAll('li')];
+    box.scrollTop = infoScroll;
+    input.oninput = () => { const n = norm(input.value); items.forEach(li => li.hidden = !names.get(li.dataset.c).some(x => x.includes(n))); };
+    $('form',el).onsubmit = e => { e.preventDefault(); input.blur(); };
+    items.forEach(li => li.onclick = () => { infoScroll = box.scrollTop; infoPage(D.countries.find(c => c.code===li.dataset.c), infoList); });
+  }
+
+  const TABS = [['about','Überblick'],['land','Bilder'],['people','Menschen'],['history','Geschichte']];
+  const para = t => t.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
+  function infoPage(c, back, start='about') {
+    const el = screen(`${header(esc(c.name))}<div class="tabs seg">${TABS.map(([k,n]) => `<button data-t="${k}">${n}</button>`).join('')}</div><div class="scroll page"></div>`);
+    $('[data-home]',el).onclick = back;
+    const page = $('.page',el), wiki = `https://de.wikipedia.org/wiki/${encodeURIComponent(INFO.deTitle(c).replace(/ /g,'_'))}`;
+    const source = `<p class="source">Quelle: <a href="${wiki}" target="_blank" rel="noopener">Wikipedia</a>, Text unter CC BY-SA</p>`;
+    let current;
+    const facts = `<div class="facts pop"><img src="${flag(c)}" alt="Flagge ${esc(c.name)}"><div><span>Hauptstadt</span><b>${esc(c.capital)}</b><span>Kontinent</span><b>${c.regions.map(r => REGIONS.find(x=>x[0]===r)[1]).join(' / ')}</b></div></div>`;
+
+    async function tab(k) {
+      current = k; page.scrollTop = 0;
+      el.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t===k));
+      const head = k==='about' ? facts : '';
+      page.innerHTML = head + '<div class="loader"><i></i><i></i><i></i></div>';
+      const stale = () => current !== k || !page.isConnected;
+      try {
+        let html;
+        if (k==='land' || k==='people') {
+          const pics = await (k==='land' ? INFO.landscape(c) : INFO.people(c));
+          if (stale()) return;
+          html = pics.length ? `${k==='people' ? '<p class="note">Menschen und Kultur: Einzelne Fotos zeigen nie alle Menschen eines Landes. Bildtexte oft auf Englisch.</p>' : ''}<div class="grid">${pics.map((p,n) => `<figure data-n="${n}" style="--i:${Math.min(n,8)}"><img loading="lazy" src="${esc(p.src)}" alt="${esc(p.caption).replace(/"/g,'&quot;')}"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('')}</div>` : '<p class="note">Dazu habe ich keine Bilder gefunden.</p>';
+          page.innerHTML = html;
+          page.querySelectorAll('figure').forEach(f => { f.onclick = () => lightbox(pics[f.dataset.n]); $('img',f).onerror = () => f.remove(); });
+          return;
+        }
+        const sections = await INFO.article(c);
+        if (stale()) return;
+        if (k==='about') html = head + `<div class="text">${para(sections[0].text)}</div>` + source;
+        else {
+          const blocks = [];
+          INFO.history(sections).forEach(s => {
+            if (s.level <= 3) blocks.push({title:s.level===2 ? '' : s.title, html:para(s.text)});
+            else if (s.text) blocks[blocks.length-1].html += `<h4>${esc(s.title)}</h4>${para(s.text)}`;
+          });
+          const filled = blocks.filter(b => b.html);
+          html = filled.length ? `<div class="text">${filled.map((b,n) => b.title ? `<details ${n===0?'open':''}><summary>${esc(b.title)}</summary>${b.html}</details>` : b.html).join('')}</div>${source}` : `<p class="note">Kein Geschichtsteil gefunden.</p>${source}`;
+        }
+        page.innerHTML = html;
+      } catch {
+        if (stale()) return;
+        page.innerHTML = `${head}<p class="note">${navigator.onLine ? 'Wikipedia antwortet gerade nicht.' : 'Für die Infos brauchst du Internet.'}</p><button class="primary retry">Nochmal versuchen</button>`;
+        $('.retry',page).onclick = () => tab(k);
+      }
+    }
+    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => tab(b.dataset.t));
+    tab(start);
+  }
+
+  function lightbox(p) {
+    const box = document.createElement('div'); box.className = 'lightbox';
+    box.innerHTML = `<button class="icon-btn" aria-label="Schließen">${I.cross}</button><img src="${esc(p.big)}" alt=""><p>${esc(p.caption)}</p><a href="${esc(p.page)}" target="_blank" rel="noopener">Urheber und Lizenz</a>`;
+    box.onclick = e => { if (e.target.tagName !== 'A') box.remove(); };
+    document.body.appendChild(box); cleanup.push(() => box.remove());
   }
 
   // Höhe an die Bildschirmtastatur anpassen
@@ -306,6 +378,15 @@
     document.documentElement.style.setProperty('--h', h+'px'); document.body.classList.toggle('kb', h < full*0.75); scrollTo(0,0);
   };
   vv?.addEventListener('resize', size); addEventListener('resize', size); size();
+  // Wie eine App: nichts wegziehen, kein Seiten-Zoom. Nur echte Listen scrollen.
+  addEventListener('touchmove', e => {
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight+1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return;
+      if (n.scrollWidth > n.clientWidth+1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return;
+    }
+    if (e.cancelable) e.preventDefault();
+  }, {passive:false});
+  ['gesturestart','dblclick'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   home();
 })();

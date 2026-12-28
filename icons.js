@@ -2,6 +2,7 @@
 (() => {
   const s = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   window.ICONS = {
+    book: s('<path d="M12 6.500C10 4.800 7 4.500 3 5v13.500c4-.5 7-.2 9 1.500 2-1.7 5-2 9-1.500V5c-4-.5-7-.2-9 1.500z" fill="currentColor" fill-opacity=".2"/><path d="M12 6.500V20"/>'),
     logo: s('<circle cx="11" cy="13" r="8.5"/><path d="M2.5 13h17M11 4.5c-5 5-5 12 0 17 5-5 5-12 0-17"/><path d="M17 9V2l5 2-5 2" fill="currentColor"/>'),
     flag: s('<path d="M5 21V4"/><path d="M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0z" fill="currentColor" fill-opacity=".25"/>'),
     pin: s('<path d="M12 21.5S5 15 5 9.8a7 7 0 0 1 14 0C19 15 12 21.5 12 21.5z" fill="currentColor" fill-opacity=".25"/><circle cx="12" cy="9.8" r="2.4"/>'),

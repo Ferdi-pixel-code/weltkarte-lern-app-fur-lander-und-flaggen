@@ -1,6 +1,6 @@
 // Offline-Speicher: erst Netz (für Updates), sonst gespeicherte Dateien
-const CACHE = 'weltkenner-v1';
-const FILES = ['./','index.html','style.css','data.js','icons.js','map.js','app.js','manifest.webmanifest','icons/icon.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
+const CACHE = 'weltkenner-v2';
+const FILES = ['./','index.html','style.css','data.js','icons.js','map.js','info.js','app.js','manifest.webmanifest','icons/icon.svg','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
   await c.addAll(FILES);

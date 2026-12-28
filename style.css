@@ -9,7 +9,7 @@ button:active{transform:scale(.96)}
 svg{width:1.4em;height:1.4em;flex:none}
 #app{height:var(--h,100dvh);max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .screen{height:100%;display:flex;flex-direction:column;animation:in .3s ease both}
-.scroll{flex:1;min-height:0;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px;-webkit-overflow-scrolling:touch}
 header{display:flex;align-items:center;gap:8px;padding:8px 10px}
 header h2{font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .right{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
@@ -94,6 +94,52 @@ body.kb .flagbox{max-height:20vh}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 .confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:fall linear both}
 .pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.4) both}
+/* Startseite passt immer auf den Bildschirm */
+.home{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 14px 12px;gap:10px}
+.home>*{flex:none}
+.home .hero{margin:0}
+.home .logo{width:48px;height:48px;border-radius:14px}.home .logo svg{width:34px;height:34px}
+.home h1{font-size:24px;line-height:1.15}
+.home .chips{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.home .chips button{flex:none}
+.home .cards{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:8px}
+.home .card{min-height:0;overflow:hidden;justify-content:center;padding:8px 12px;gap:2px}
+.home .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-content:center;column-gap:12px}
+.home .card:last-child span{grid-row:span 2;margin:0}
+.home .card span{width:36px;height:36px;margin-bottom:4px;flex:none}.home .card svg{width:24px;height:24px}
+.home .settings{margin:0;gap:6px}
+.home .seg button{padding:5px 12px}
+@media (max-height:760px){
+  .home .card{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;column-gap:10px}
+  .home .card span{margin:0}.home .card small{display:none}.home .card b{font-size:14.5px;line-height:1.2}
+  .home .card:last-child span{grid-row:auto}
+}
+@media (max-height:520px){.home .hero,.home>.bar{display:none}}
+/* Länder-Infos */
+.tabs{margin:0 10px 4px;flex:none}.tabs button{flex:1;padding:8px 2px;font-size:13.5px}
+.page{display:flex;flex-direction:column;gap:12px}.page>*{flex:none}
+.facts{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:16px;padding:12px}
+.facts img{width:42%;max-width:180px;border-radius:8px}
+.facts div{display:flex;flex-direction:column}.facts span{font-size:12px;color:var(--muted)}
+.text{user-select:text;-webkit-user-select:text;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.text p{margin-bottom:8px}.text h4{margin:6px 0 4px}
+details{background:var(--panel);border-radius:14px;padding:12px 14px}
+summary{font-weight:700;cursor:pointer}details[open] summary{margin-bottom:10px}
+.source,.note{color:var(--muted);font-size:12.5px}.source a,.lightbox a{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid figure{background:var(--panel);border-radius:14px;overflow:hidden;animation:rise .35s calc(var(--i)*45ms) both}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--panel2)}
+.grid figcaption{font-size:11.5px;color:var(--muted);padding:6px 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid figcaption:empty{display:none}
+.loader{display:flex;gap:8px;justify-content:center;padding:30px}
+.loader i{width:12px;height:12px;border-radius:50%;background:var(--accent);animation:float .7s ease-in-out infinite}.loader i:nth-child(2){animation-delay:.12s}.loader i:nth-child(3){animation-delay:.24s}
+.lightbox{position:fixed;inset:0;z-index:8;background:#050a14f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(env(safe-area-inset-top) + 60px) 14px 24px;text-align:center;font-size:14px;animation:in .25s both}
+.lightbox img{max-width:100%;max-height:70%;object-fit:contain;border-radius:10px}
+.lightbox button{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px)}
+.list.tap li{cursor:pointer}li[hidden]{display:none!important}
+.primary svg{vertical-align:-.3em;margin-right:8px}
+.info .more{width:100%;margin-top:8px;padding:10px}
+
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}
